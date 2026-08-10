@@ -1,0 +1,6 @@
+// inherited and modified from byungyoonc/Truestrike42
+
+HE-Switch-1U.kicad_mod by byungyoonc
+	license: MIT License
+	link: https://github.com/byungyoonc/TrueStrike42/tree/main/hw/pcb/project-specific-library.pretty
+
