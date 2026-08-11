@@ -3,7 +3,7 @@
 
 ![silakka54-he](images/silakka54-he2.jpg)
 
-Hall-effect variant of [Silakka-HE](https://github.com/Squalius-cephalus/silakka54), a 54-key split keyboard.
+Hall-effect variant of [Silakka54](https://github.com/Squalius-cephalus/silakka54), a 54-key split keyboard.
 
 Wooting compatible, reversible, qmk/vial support, and sharing PCB dimension / hole position with official Silakka54 
 
