@@ -46,7 +46,7 @@ Almost the only difference is that you can solder SOIC-16 multiplexor on either 
 ## Features
 - Supports both APC and rapid trigger
 - Cheap, simple, and working
-- 4 multiplexor on each side, scanning 6 keys per mux
+- 4 multiplexor on each side, scanning 6-7 keys per mux
 
 ## Changes from Boardloaf-HE
 - full duplex communication
