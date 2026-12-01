@@ -1,0 +1,65 @@
+Board,AssemblySide,CopperLayer,Ref,Value,Package,X_mm,Y_mm,Rotation_deg
+Right,Front / Top,B.Cu,J2,PJ-320A,PJ-320A TRRS,127.625,43.489,150.000
+Right,Front / Top,B.Cu,MCU1,RP2040 Zero,RP2040 Zero module,127.134,96.412,0.000
+Right,Back / Bottom,F.Cu,C1,1uF,0805 (2012 metric),12.425,95.703,0.000
+Right,Back / Bottom,F.Cu,C2,1uF,0805 (2012 metric),31.525,95.603,0.000
+Right,Back / Bottom,F.Cu,C3,1uF,0805 (2012 metric),50.625,98.003,0.000
+Right,Back / Bottom,F.Cu,C4,1uF,0805 (2012 metric),69.625,100.403,0.000
+Right,Back / Bottom,F.Cu,C5,1uF,0805 (2012 metric),88.725,98.003,0.000
+Right,Back / Bottom,F.Cu,C6,1uF,0805 (2012 metric),107.825,95.603,0.000
+Right,Back / Bottom,F.Cu,C7,1uF,0805 (2012 metric),12.525,76.603,0.000
+Right,Back / Bottom,F.Cu,C8,1uF,0805 (2012 metric),31.525,76.503,0.000
+Right,Back / Bottom,F.Cu,C9,1uF,0805 (2012 metric),50.725,78.903,0.000
+Right,Back / Bottom,F.Cu,C10,1uF,0805 (2012 metric),69.787,81.103,0.000
+Right,Back / Bottom,F.Cu,C11,1uF,0805 (2012 metric),88.825,78.803,0.000
+Right,Back / Bottom,F.Cu,C12,1uF,0805 (2012 metric),107.788,76.603,0.000
+Right,Back / Bottom,F.Cu,C13,1uF,0805 (2012 metric),12.425,57.503,0.000
+Right,Back / Bottom,F.Cu,C14,1uF,0805 (2012 metric),31.525,57.503,0.000
+Right,Back / Bottom,F.Cu,C15,1uF,0805 (2012 metric),50.525,59.803,0.000
+Right,Back / Bottom,F.Cu,C16,1uF,0805 (2012 metric),69.587,62.103,0.000
+Right,Back / Bottom,F.Cu,C17,1uF,0805 (2012 metric),88.725,59.903,0.000
+Right,Back / Bottom,F.Cu,C18,1uF,0805 (2012 metric),107.725,57.503,0.000
+Right,Back / Bottom,F.Cu,C19,1uF,0805 (2012 metric),12.425,38.503,0.000
+Right,Back / Bottom,F.Cu,C20,1uF,0805 (2012 metric),31.525,38.503,0.000
+Right,Back / Bottom,F.Cu,C21,1uF,0805 (2012 metric),50.625,40.803,0.000
+Right,Back / Bottom,F.Cu,C22,1uF,0805 (2012 metric),69.625,43.203,0.000
+Right,Back / Bottom,F.Cu,C23,1uF,0805 (2012 metric),88.625,40.803,0.000
+Right,Back / Bottom,F.Cu,C24,1uF,0805 (2012 metric),107.825,38.403,0.000
+Right,Back / Bottom,F.Cu,C25,1uF,0805 (2012 metric),72.025,21.803,0.000
+Right,Back / Bottom,F.Cu,C26,1uF,0805 (2012 metric),92.425,18.903,-15.000
+Right,Back / Bottom,F.Cu,C27,1uF,0805 (2012 metric),110.525,16.903,-120.000
+Right,Back / Bottom,F.Cu,C28,1uF,0805 (2012 metric),78.425,101.503,90.000
+Right,Back / Bottom,F.Cu,C29,1uF,0805 (2012 metric),78.625,82.403,90.000
+Right,Back / Bottom,F.Cu,C30,1uF,0805 (2012 metric),78.730,63.246,90.000
+Right,Back / Bottom,F.Cu,C31,1uF,0805 (2012 metric),78.725,44.203,90.000
+Right,Back / Bottom,F.Cu,S1,SS49E,SOT-23-3,11.644,98.822,0.000
+Right,Back / Bottom,F.Cu,S2,SS49E,SOT-23-3,30.694,98.822,0.000
+Right,Back / Bottom,F.Cu,S3,SS49E,SOT-23-3,49.744,101.203,0.000
+Right,Back / Bottom,F.Cu,S4,SS49E,SOT-23-3,68.794,103.584,0.000
+Right,Back / Bottom,F.Cu,S5,SS49E,SOT-23-3,87.844,101.203,0.000
+Right,Back / Bottom,F.Cu,S6,SS49E,SOT-23-3,106.894,98.822,0.000
+Right,Back / Bottom,F.Cu,S7,SS49E,SOT-23-3,11.644,79.772,0.000
+Right,Back / Bottom,F.Cu,S8,SS49E,SOT-23-3,30.694,79.772,0.000
+Right,Back / Bottom,F.Cu,S9,SS49E,SOT-23-3,49.744,82.153,0.000
+Right,Back / Bottom,F.Cu,S10,SS49E,SOT-23-3,68.794,84.534,0.000
+Right,Back / Bottom,F.Cu,S11,SS49E,SOT-23-3,87.844,82.153,0.000
+Right,Back / Bottom,F.Cu,S12,SS49E,SOT-23-3,106.894,79.772,0.000
+Right,Back / Bottom,F.Cu,S13,SS49E,SOT-23-3,11.644,60.722,0.000
+Right,Back / Bottom,F.Cu,S14,SS49E,SOT-23-3,30.694,60.722,0.000
+Right,Back / Bottom,F.Cu,S15,SS49E,SOT-23-3,49.744,63.103,0.000
+Right,Back / Bottom,F.Cu,S16,SS49E,SOT-23-3,68.794,65.484,0.000
+Right,Back / Bottom,F.Cu,S17,SS49E,SOT-23-3,87.844,63.103,0.000
+Right,Back / Bottom,F.Cu,S18,SS49E,SOT-23-3,106.894,60.722,0.000
+Right,Back / Bottom,F.Cu,S19,SS49E,SOT-23-3,11.644,41.672,0.000
+Right,Back / Bottom,F.Cu,S20,SS49E,SOT-23-3,30.694,41.672,0.000
+Right,Back / Bottom,F.Cu,S21,SS49E,SOT-23-3,49.744,44.053,0.000
+Right,Back / Bottom,F.Cu,S22,SS49E,SOT-23-3,68.794,46.434,0.000
+Right,Back / Bottom,F.Cu,S23,SS49E,SOT-23-3,87.844,44.053,0.000
+Right,Back / Bottom,F.Cu,S24,SS49E,SOT-23-3,106.894,41.672,0.000
+Right,Back / Bottom,F.Cu,S25,SS49E,SOT-23-3,71.175,25.003,0.000
+Right,Back / Bottom,F.Cu,S26,SS49E,SOT-23-3,92.524,22.222,-15.000
+Right,Back / Bottom,F.Cu,S27,SS49E,SOT-23-3,113.654,15.992,-120.000
+Right,Back / Bottom,F.Cu,U1,74HC4051,"SOIC-16, 3.9 x 9.9 mm, 1.27 mm",78.420,94.328,0.000
+Right,Back / Bottom,F.Cu,U2,74HC4051,"SOIC-16, 3.9 x 9.9 mm, 1.27 mm",78.650,75.238,0.000
+Right,Back / Bottom,F.Cu,U3,74HC4051,"SOIC-16, 3.9 x 9.9 mm, 1.27 mm",78.725,56.128,0.000
+Right,Back / Bottom,F.Cu,U4,74HC4051,"SOIC-16, 3.9 x 9.9 mm, 1.27 mm",78.725,37.128,0.000

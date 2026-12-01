@@ -1,0 +1,6 @@
+Item #,*Designator,*Qty,Manufacturer,*Mfg Part #,Description / Value,*Package/Footprint,Type,Your Instructions / Notes
+1,S1-S27,27,,SS49E,"Linear Hall-effect sensor, SOT-23-3, typical 49E (1=VCC, 2=OUT, 3=GND)",SOT-23-3,SMD,"Typical 49E pinout: 1=VCC, 2=OUT, 3=GND."
+2,C1-C31,31,,1uF,"Ceramic capacitor, 0.1-1uF acceptable",0805,SMD,
+3,U1-U4,4,,74HC4051,8-channel analog multiplexer/demultiplexer,SOIC-16,SMD,74HC4051D / CD74HC4051M / SN74HC4051DR.
+4,MCU1,1,Waveshare,RP2040-Zero,RP2040 Zero module,RP2040 Zero,THT,Consigned/customer supplied; hand solder.
+5,J1 (left) / J2 (right),1,,PJ-320A,3.5 mm 4-pole TRRS jack,PJ-320A,THT,"One per board: J1 on the left half, J2 on the right half."
