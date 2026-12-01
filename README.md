@@ -37,7 +37,7 @@ Firmware / schematics based on [TrueStrike42](https://github.com/byungyoonc/True
 - While those without side pins should be fine, I'd use one with side pins so that they fix better
 - Firmware fix may be required to use the opposite polarity
 
-## [Build guide](GUIDE.md)
+## Build guide
 WIP. You may check images folder / [Boardloaf-HE's build guide](https://github.com/Hanthebot/Boardloaf-HE/blob/main/GUIDE.md). 
 
 \+ jump back for side detection, firmware is shared between halves
@@ -62,6 +62,7 @@ Almost the only difference is that you can solder SOIC-16 multiplexor on either 
   - again, your Silakka might have incompatible holes with the official version
 - Random
   - PCB schematics are almost directly from TrueStrike42
+  - BOM needs check
 
 ![PCB](images/pcb-preview.png)
 
