@@ -20,7 +20,7 @@ The short version:
 - The bare PCB is reversible. Build two boards; flip one for the right half.
 - Left half: SMD parts on **Bottom/B.Cu**, MCU + TRRS on **Top/F.Cu**.
 - Right half: SMD parts on **Top/F.Cu**, MCU + TRRS on **Bottom/B.Cu**.
-- Hall sensor: **SS49E / typical 49E** (SOT-23-3, 1=VCC, 2=OUT, 3=GND).
+- Hall sensor: SS49E / 49E / SLSS49E (SOT-23-3, central pin being GND).
   This matches the PCB footprint and net order.
 - Solder bridge: **JP2 (GND) on left**, **JP1 (VCC) on right**.
 
