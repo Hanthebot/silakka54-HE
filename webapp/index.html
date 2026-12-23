@@ -33,14 +33,21 @@ select:focus { outline:none; border-color:#3b82f6; }
 .cfg-row { display:flex; align-items:center; gap:10px; margin:6px 0; flex-wrap:wrap; }
 .cfg-row label { min-width:240px; font-size:12px; color:#aaa; }
 .cfg-row input[type=range] { flex:1; min-width:160px; }
-.cfg-row .val-cell { font-size:13px; color:#4ade80; min-width:55px; text-align:right; }
+.cfg-row .val-cell { font-size:13px; color:#4ade80; min-width:105px; text-align:right; }
 .apply-row { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+.cfg-title { font-size:13px; color:#4ade80; margin-bottom:6px; font-weight:bold; }
+.subhead { font-size:12px; color:#f59e0b; font-weight:bold; margin:14px 0 2px; }
+.note { font-size:11px; color:#888; margin:2px 0 6px; line-height:1.4; }
+.mouse-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 22px; }
+@media (max-width:760px){ .mouse-grid { grid-template-columns:1fr; } }
+.curve-canvas { width:100%; max-width:720px; height:auto; background:#0d0d0d; border:1px solid #2a2a2a; border-radius:6px; margin-top:8px; display:block; }
 </style>
 </head>
 <body>
 <h1>HE Per-Key Calibration</h1>
 <div class="hint">WebHID. Chrome/Edge. VID 0xF00D, PID 0x0001. Plug in each half separately to calibrate.<br>
-All sliders are <b>percentage of key travel</b> (0% = bottomed, 100% = at rest). Click a key, drag sliders, then Apply to All or Save.</div>
+Per-key sliders are <b>percentage of key travel</b> (0% = bottomed, 100% = at rest). Click a key, drag sliders, then Apply to All or Save.<br>
+The <b>Mouse Speed &amp; Curve</b> panel at the bottom tunes the analog mouse keys.</div>
 <div id="status">Not connected</div>
 <div id="mode-indicator" style="font-size:14px;font-weight:bold;margin:4px 0 8px;padding:4px 16px;border-radius:4px;background:#1a1a1a;color:#888;">Mode: <span id="mode-text">Unknown</span></div>
 <div class="controls">
@@ -145,6 +152,9 @@ let keys = []; // flat array of DOM keys, index = row*cols+col (null for hidden)
 const VID = 0xF00D, PID = 0x0001;
 const UA_CONSOLE = 0xFF31, UA_RAW = 0xFF60;
 const RAW_EPSIZE = 32;
+// Analog mouse aggregate config (13-byte payload), see he_analog_mousekey.c
+const VIA_AM_MOUSE_CONFIG = 27;       // set runtime only
+const VIA_AM_MOUSE_CONFIG_SAVE = 28;  // set runtime + persist to EEPROM
 
 let rawDev = null, consoleDev = null, streaming = false;
 let selectedRC = null;
@@ -312,8 +322,10 @@ document.getElementById('btn-connect').onclick = async () => {
             if(hasR){ rawDev = d; d.addEventListener('inputreport', onRawResp); nR++; }
         }
         setStatus(`Console=${nC} Raw=${nR}. ${nR?'Ready.':'No Raw HID.'}`);
-        ['btn-ping','btn-stream','btn-noise','btn-bottom-on','btn-bottom-off','btn-show','btn-clear','btn-mode','btn-save'].forEach(id => document.getElementById(id).disabled = !rawDev);
-        if(nR) customGet(1); // fetch current mode
+        ['btn-ping','btn-stream','btn-noise','btn-bottom-on','btn-bottom-off','btn-show','btn-clear','btn-mode','btn-save','btn-mouse-fetch','btn-mouse-save','btn-mouse-reset'].forEach(id => {
+            const el = document.getElementById(id); if(el) el.disabled = !rawDev;
+        });
+        if(nR){ customGet(1); customGet(VIA_AM_MOUSE_CONFIG); } // fetch mode + mouse config
     } catch(e){ setStatus('Error: '+e.message); }
 };
 
@@ -378,6 +390,7 @@ function onRawResp(event){
 
 function handleGet(vid, payload){
     if(vid === 1){ mode = payload[0]; updateModeDisplay(); return; }
+    if(vid === VIA_AM_MOUSE_CONFIG){ applyMouseConfig(payload); return; }
     if(payload.length < 2) return;
     const row = payload[0], col = payload[1];
     if(selectedRC && (selectedRC[0] !== row || selectedRC[1] !== col)) return;
@@ -555,7 +568,306 @@ function selectKey(row, col){
     fetchSelected();
 }
 
+// === Mouse speed / curve config ===
+// Payload order must match analog_mousekey_set_config()/get_config() in
+// firmware/qmk/silakka54_he/he_analog_mousekey.c (13 bytes).
+const MOUSE_DEFAULTS = Object.freeze({
+    press: [3, 8, 20, 50, 100],
+    tStart: 50, tMax: 115, tExp: 2, ramp10: 80,
+    maxSpeed: 10, scrollMax: 5, snipe: 10, interval: 10
+});
+
+function defaultMouseCfg(){
+    return {
+        press: MOUSE_DEFAULTS.press.slice(),
+        tStart: MOUSE_DEFAULTS.tStart,
+        tMax: MOUSE_DEFAULTS.tMax,
+        tExp: MOUSE_DEFAULTS.tExp,
+        ramp10: MOUSE_DEFAULTS.ramp10,
+        maxSpeed: MOUSE_DEFAULTS.maxSpeed,
+        scrollMax: MOUSE_DEFAULTS.scrollMax,
+        snipe: MOUSE_DEFAULTS.snipe,
+        interval: MOUSE_DEFAULTS.interval
+    };
+}
+
+let mouseCfg = defaultMouseCfg();
+let mouseSendTimer = null;
+
+function clampInt(v, lo, hi, fallback){
+    v = Math.round(Number(v));
+    if(!Number.isFinite(v)) return fallback;
+    return Math.max(lo, Math.min(hi, v));
+}
+
+function sendMouseConfig(save){
+    if(!rawDev){ log('Connect first to change mouse settings'); return; }
+    const c = mouseCfg;
+    const payload = [
+        c.press[0], c.press[1], c.press[2], c.press[3], c.press[4],
+        c.tStart, c.tMax, c.tExp, c.ramp10,
+        c.maxSpeed, c.scrollMax, c.snipe, c.interval
+    ];
+    customSet(save ? VIA_AM_MOUSE_CONFIG_SAVE : VIA_AM_MOUSE_CONFIG, ...payload);
+    if(save) log('Mouse config saved to EEPROM');
+}
+
+function queueMouseConfig(save){
+    clearTimeout(mouseSendTimer);
+    if(save){
+        sendMouseConfig(true);
+    } else {
+        mouseSendTimer = setTimeout(() => sendMouseConfig(false), 100);
+    }
+}
+
+function applyMouseConfig(p){
+    const n = (i, lo, hi, def) => clampInt(p[i], lo, hi, def);
+    mouseCfg = {
+        press: [
+            n(0, 0, 100, MOUSE_DEFAULTS.press[0]),
+            n(1, 0, 100, MOUSE_DEFAULTS.press[1]),
+            n(2, 0, 100, MOUSE_DEFAULTS.press[2]),
+            n(3, 0, 100, MOUSE_DEFAULTS.press[3]),
+            n(4, 0, 100, MOUSE_DEFAULTS.press[4])
+        ],
+        tStart: n(5, 0, 200, MOUSE_DEFAULTS.tStart),
+        tMax: n(6, 0, 200, MOUSE_DEFAULTS.tMax),
+        tExp: n(7, 1, 4, MOUSE_DEFAULTS.tExp),
+        ramp10: n(8, 0, 255, MOUSE_DEFAULTS.ramp10),
+        maxSpeed: n(9, 1, 127, MOUSE_DEFAULTS.maxSpeed),
+        scrollMax: n(10, 1, 127, MOUSE_DEFAULTS.scrollMax),
+        snipe: n(11, 1, 100, MOUSE_DEFAULTS.snipe),
+        interval: n(12, 1, 100, MOUSE_DEFAULTS.interval)
+    };
+    syncMouseUI();
+    log('Mouse config loaded from keyboard');
+}
+
+// Piecewise press curve, mirroring press_coeff_q8() in the firmware.
+const PRESS_X = [0, 200, 500, 800, 1000];
+function interpPressPct(depth){
+    if(depth >= 1000) return mouseCfg.press[4];
+    for(let i = 0; i < 4; i++){
+        if(depth <= PRESS_X[i + 1]){
+            const a = mouseCfg.press[i], b = mouseCfg.press[i + 1];
+            return a + (depth - PRESS_X[i]) * (b - a) / (PRESS_X[i + 1] - PRESS_X[i]);
+        }
+    }
+    return mouseCfg.press[4];
+}
+
+function timeCoeffPct(tMs){
+    const T = mouseCfg.ramp10 * 10;
+    const start = mouseCfg.tStart, max = mouseCfg.tMax;
+    if(T <= 0) return start;
+    const x = Math.min(tMs, T) / T;
+    return start + (max - start) * Math.pow(x, mouseCfg.tExp);
+}
+
+function prepCanvas(id, yMax){
+    const c = document.getElementById(id);
+    if(!c) return null;
+    const g = c.getContext('2d');
+    const W = c.width, H = c.height;
+    const padL = 56, padR = 18, padT = 18, padB = 34;
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#0d0d0d'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#242424'; g.lineWidth = 1;
+    g.fillStyle = '#888'; g.font = '11px system-ui';
+    for(let i = 0; i <= 4; i++){
+        const y = padT + (H - padT - padB) * i / 4;
+        g.beginPath(); g.moveTo(padL, y); g.lineTo(W - padR, y); g.stroke();
+        g.textAlign = 'right'; g.textBaseline = 'middle';
+        g.fillText(`${Math.round(yMax * (1 - i / 4))}%`, padL - 8, y);
+    }
+    for(let i = 0; i <= 4; i++){
+        const x = padL + (W - padL - padR) * i / 4;
+        g.beginPath(); g.moveTo(x, padT); g.lineTo(x, H - padB); g.stroke();
+    }
+    return { g, W, H, padL, padR, padT, padB };
+}
+
+function drawPressCurve(){
+    const ctx = prepCanvas('m-press-canvas', 100);
+    if(!ctx) return;
+    const { g, W, H, padL, padR, padT, padB } = ctx;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+
+    g.strokeStyle = '#4ade80'; g.lineWidth = 3;
+    g.beginPath();
+    for(let i = 0; i <= 100; i++){
+        const pct = interpPressPct(i * 10);
+        const x = x0 + (x1 - x0) * i / 100;
+        const y = y0 - (y0 - y1) * pct / 100;
+        if(i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+
+    g.fillStyle = '#f59e0b';
+    for(let i = 0; i < 5; i++){
+        const x = x0 + (x1 - x0) * PRESS_X[i] / 1000;
+        const y = y0 - (y0 - y1) * mouseCfg.press[i] / 100;
+        g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
+    }
+
+    g.fillStyle = '#888'; g.font = '11px system-ui';
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    [0, 25, 50, 75, 100].forEach(v => {
+        const x = x0 + (x1 - x0) * v / 100;
+        g.fillText(`${v}%`, x, y0 + 8);
+    });
+    g.textAlign = 'left';
+    g.fillText('key travel', x0, y0 + 24);
+    g.textAlign = 'right';
+    g.fillText('press response', x1, y1 - 4);
+}
+
+function drawTimeCurve(){
+    const T = mouseCfg.ramp10 * 10;
+    const yMax = Math.max(100, Math.ceil(Math.max(mouseCfg.tStart, mouseCfg.tMax) / 25) * 25);
+    const ctx = prepCanvas('m-time-canvas', yMax);
+    if(!ctx) return;
+    const { g, W, H, padL, padR, padT, padB } = ctx;
+    const x0 = padL, x1 = W - padR, y0 = H - padB, y1 = padT;
+    const span = T > 0 ? T : 1000;
+
+    if(T > 0){
+        g.strokeStyle = '#3b82f6'; g.setLineDash([4, 4]); g.lineWidth = 1;
+        g.beginPath(); g.moveTo(x1, y0); g.lineTo(x1, y1); g.stroke();
+        g.setLineDash([]);
+    }
+
+    g.strokeStyle = '#60a5fa'; g.lineWidth = 3;
+    g.beginPath();
+    for(let i = 0; i <= 100; i++){
+        const coeff = timeCoeffPct(span * i / 100);
+        const x = x0 + (x1 - x0) * i / 100;
+        const y = y0 - (y0 - y1) * coeff / yMax;
+        if(i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+
+    g.fillStyle = '#888'; g.font = '11px system-ui';
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    for(let i = 0; i <= 4; i++){
+        const t = span * i / 4;
+        const x = x0 + (x1 - x0) * i / 4;
+        g.fillText(`${Math.round(t)}ms`, x, y0 + 8);
+    }
+    g.textAlign = 'left';
+    g.fillText(T > 0 ? 'hold time' : 'flat ramp (0 ms)', x0, y0 + 24);
+    g.textAlign = 'right';
+    g.fillText('hold response', x1, y1 - 4);
+}
+
+function syncMouseUI(){
+    const set = (id, value, text) => {
+        const el = document.getElementById(id);
+        if(el) el.value = value;
+        const d = document.getElementById(id + '-d');
+        if(d) d.textContent = text;
+    };
+    set('m-max', mouseCfg.maxSpeed, `${mouseCfg.maxSpeed} (${(mouseCfg.maxSpeed / 10).toFixed(1)}x)`);
+    set('m-scroll', mouseCfg.scrollMax, `${mouseCfg.scrollMax} (${(mouseCfg.scrollMax / 5).toFixed(1)}x)`);
+    set('m-snipe', mouseCfg.snipe, `1/${mouseCfg.snipe}`);
+    set('m-interval', mouseCfg.interval, `${mouseCfg.interval} ms`);
+    set('m-tstart', mouseCfg.tStart, `${mouseCfg.tStart}%`);
+    set('m-tmax', mouseCfg.tMax, `${mouseCfg.tMax}%`);
+    set('m-texp', mouseCfg.tExp, `${mouseCfg.tExp}`);
+    set('m-ramp', mouseCfg.ramp10, mouseCfg.ramp10 ? `${mouseCfg.ramp10 * 10} ms` : 'flat');
+    for(let i = 0; i < 5; i++) set('m-p' + i, mouseCfg.press[i], `${mouseCfg.press[i]}%`);
+
+    const mult = (mouseCfg.maxSpeed / 10) * (mouseCfg.press[4] / 100) * (mouseCfg.tMax / 100);
+    const sum = document.getElementById('m-summary');
+    if(sum){
+        sum.textContent = `Full-press steady speed ≈ ${mult.toFixed(2)}x QMK cursor base ` +
+            `(${(mouseCfg.maxSpeed / 10).toFixed(1)} speed × ${mouseCfg.press[4]}% curve × ${mouseCfg.tMax}% ramp). ` +
+            `Snipe divides this by ${mouseCfg.snipe}.`;
+    }
+    drawPressCurve();
+    drawTimeCurve();
+}
+
+function bindMouseSlider(id, apply){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const read = () => clampInt(el.value, parseInt(el.min), parseInt(el.max), parseInt(el.value));
+    el.oninput = () => { apply(read()); syncMouseUI(); queueMouseConfig(false); };
+    el.onchange = () => { apply(read()); syncMouseUI(); queueMouseConfig(true); };
+}
+
+function buildMousePanel(){
+    const pnl = document.createElement('div');
+    pnl.className = 'cfg-panel';
+    pnl.innerHTML = `
+        <div class="cfg-title">Mouse Speed &amp; Curve (analog mouse keys)</div>
+        <div class="note">Tune the analog mouse keys assigned with <b>KC_MS_*</b> / <b>KC_WH_*</b> in Vial. QMK's mousekey settings in Vial's Settings tab still provide the base speed and time window. Changes apply live; releasing a slider saves to EEPROM. <b>KC_ACL0</b> is the snipe key.</div>
+
+        <div class="mouse-grid">
+            <div>
+                <div class="subhead">Speed</div>
+                <div class="cfg-row"><label>Cursor max speed</label><input type="range" id="m-max" min="1" max="127" step="1"><span class="val-cell" id="m-max-d"></span></div>
+                <div class="cfg-row"><label>Scroll max speed</label><input type="range" id="m-scroll" min="1" max="127" step="1"><span class="val-cell" id="m-scroll-d"></span></div>
+                <div class="cfg-row"><label>Snipe divisor</label><input type="range" id="m-snipe" min="1" max="100" step="1"><span class="val-cell" id="m-snipe-d"></span></div>
+                <div class="cfg-row"><label>Report interval</label><input type="range" id="m-interval" min="1" max="100" step="1"><span class="val-cell" id="m-interval-d"></span></div>
+            </div>
+            <div>
+                <div class="subhead">Time ramp (sustained hold)</div>
+                <div class="cfg-row"><label>Start speed</label><input type="range" id="m-tstart" min="0" max="200" step="1"><span class="val-cell" id="m-tstart-d"></span></div>
+                <div class="cfg-row"><label>Ramped speed</label><input type="range" id="m-tmax" min="0" max="200" step="1"><span class="val-cell" id="m-tmax-d"></span></div>
+                <div class="cfg-row"><label>Ramp exponent</label><input type="range" id="m-texp" min="1" max="4" step="1"><span class="val-cell" id="m-texp-d"></span></div>
+                <div class="cfg-row"><label>Ramp length</label><input type="range" id="m-ramp" min="0" max="255" step="1"><span class="val-cell" id="m-ramp-d"></span></div>
+            </div>
+        </div>
+
+        <div class="subhead">Press curve (speed vs. key travel)</div>
+        <div class="note">Percent of the base speed at each press depth. The X anchors are fixed at 0/20/50/80/100% travel; drag the values to shape the curve.</div>
+        <div class="cfg-row"><label>0% travel (shallow floor)</label><input type="range" id="m-p0" min="0" max="100" step="1"><span class="val-cell" id="m-p0-d"></span></div>
+        <div class="cfg-row"><label>20% travel</label><input type="range" id="m-p1" min="0" max="100" step="1"><span class="val-cell" id="m-p1-d"></span></div>
+        <div class="cfg-row"><label>50% travel</label><input type="range" id="m-p2" min="0" max="100" step="1"><span class="val-cell" id="m-p2-d"></span></div>
+        <div class="cfg-row"><label>80% travel</label><input type="range" id="m-p3" min="0" max="100" step="1"><span class="val-cell" id="m-p3-d"></span></div>
+        <div class="cfg-row"><label>100% travel</label><input type="range" id="m-p4" min="0" max="100" step="1"><span class="val-cell" id="m-p4-d"></span></div>
+
+        <canvas id="m-press-canvas" class="curve-canvas" width="720" height="220"></canvas>
+        <div class="note" id="m-summary"></div>
+        <canvas id="m-time-canvas" class="curve-canvas" width="720" height="220"></canvas>
+
+        <div class="apply-row">
+            <button id="btn-mouse-fetch" disabled>Fetch Mouse Config</button>
+            <button id="btn-mouse-save" disabled class="sel">Save Mouse to EEPROM</button>
+            <button id="btn-mouse-reset" disabled class="warn">Reset Mouse Defaults</button>
+        </div>
+    `;
+    document.body.appendChild(pnl);
+
+    bindMouseSlider('m-max', v => mouseCfg.maxSpeed = v);
+    bindMouseSlider('m-scroll', v => mouseCfg.scrollMax = v);
+    bindMouseSlider('m-snipe', v => mouseCfg.snipe = v);
+    bindMouseSlider('m-interval', v => mouseCfg.interval = v);
+    bindMouseSlider('m-tstart', v => mouseCfg.tStart = v);
+    bindMouseSlider('m-tmax', v => mouseCfg.tMax = v);
+    bindMouseSlider('m-texp', v => mouseCfg.tExp = v);
+    bindMouseSlider('m-ramp', v => mouseCfg.ramp10 = v);
+    for(let i = 0; i < 5; i++) bindMouseSlider('m-p' + i, v => mouseCfg.press[i] = v);
+
+    document.getElementById('btn-mouse-fetch').onclick = () => {
+        customGet(VIA_AM_MOUSE_CONFIG);
+        log('Fetching mouse config...');
+    };
+    document.getElementById('btn-mouse-save').onclick = () => queueMouseConfig(true);
+    document.getElementById('btn-mouse-reset').onclick = () => {
+        if(!confirm('Reset mouse speed and speed curve to defaults?')) return;
+        mouseCfg = defaultMouseCfg();
+        syncMouseUI();
+        queueMouseConfig(true);
+    };
+
+    syncMouseUI();
+}
+
 buildCfgPanel();
+buildMousePanel();
 buildKeyboard();
 </script>
 </body>

@@ -35,6 +35,23 @@ typedef struct PACKED {
     uint8_t  per_key_mode_1_actuation_offset[HE_MATRIX_ROWS][MATRIX_COLS];      // per-key RT actuation offset (1..255, raw units)
     uint8_t  per_key_mode_1_release_offset[HE_MATRIX_ROWS][MATRIX_COLS];        // per-key RT release offset (1..255, raw units)
     uint16_t per_key_bottom_deadzone[HE_MATRIX_ROWS][MATRIX_COLS];              // per-key bottom deadzone (raw 0..1023 scale, 0=disabled)
+    // Analog mouse settings.  Appended after the per-key calibration fields so
+    // a legacy 337-byte datablock is a strict prefix and can be migrated
+    // without losing per-key calibration data.
+    uint8_t  an_press_pct0;                                                      // speed curve @ 0% travel (0-100)
+    uint8_t  an_press_pct1;                                                      // speed curve @ 20% travel (0-100)
+    uint8_t  an_max_speed;                                                       // cursor max speed (1-127, 10 = 1x)
+    uint8_t  an_snipe_divisor;                                                   // analog snipe divisor (1-100)
+    uint8_t  an_scroll_max;                                                      // scroll max speed (1-127, 5 = 1x)
+    uint8_t  an_interval_ms;                                                     // analog mouse report interval ms
+    uint8_t  an_eeprom_version;                                                  // analog EEPROM layout version
+    uint8_t  an_press_pct2;                                                      // speed curve @ 50% travel (0-100)
+    uint8_t  an_press_pct3;                                                      // speed curve @ 80% travel (0-100)
+    uint8_t  an_press_pct4;                                                      // speed curve @ 100% travel (0-100)
+    uint8_t  an_time_start_pct;                                                  // time ramp start coefficient %
+    uint8_t  an_time_max_pct;                                                    // time ramp end coefficient %
+    uint8_t  an_time_exp;                                                        // time ramp exponent (1-4)
+    uint8_t  an_time_ramp_10ms;                                                  // time ramp length in 10 ms units
 } eeprom_he_config_t;
 
 typedef struct {
@@ -54,6 +71,15 @@ typedef struct {
     bool     bottoming_calibration;
     bool     bottoming_calibration_starter[HE_MATRIX_ROWS][MATRIX_COLS];
     uint16_t bottoming_reading[HE_MATRIX_ROWS][MATRIX_COLS];
+    uint8_t  an_press_pct[5];
+    uint8_t  an_max_speed;
+    uint8_t  an_snipe_divisor;
+    uint8_t  an_scroll_max;
+    uint8_t  an_interval_ms;
+    uint8_t  an_time_start_pct;
+    uint8_t  an_time_max_pct;
+    uint8_t  an_time_exp;
+    uint8_t  an_time_ramp_10ms;
 } he_config_t;
 
 _Static_assert(sizeof(eeprom_he_config_t) == EECONFIG_KB_DATA_SIZE, "Mismatch in keyboard EECONFIG stored data");
@@ -61,6 +87,10 @@ _Static_assert(sizeof(eeprom_he_config_t) == EECONFIG_KB_DATA_SIZE, "Mismatch in
 extern eeprom_he_config_t eeprom_he_config;
 extern he_config_t        he_config;
 extern bool he_live_stream_enabled;
+
+// Press depth table: 0-1000 (0 = resting, 1000 = fully pressed)
+// Computed once per matrix scan from raw ADC + calibration data.
+extern uint16_t he_depth[HE_MATRIX_ROWS][MATRIX_COLS];
 
 void init_row(void);
 void init_amux(void);

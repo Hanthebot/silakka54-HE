@@ -45,6 +45,10 @@ Almost the only difference is that you can solder SOIC-16 multiplexor on either 
 
 ## Features
 - Supports both APC and rapid trigger
+- Analog mouse keys: shallow/regular/deep presses use a piecewise press curve. QMK's mousekey max speed is the base.
+  - Mouse curve can be customized by the web configurator
+  - Supported on the master half (connected to PC); remote-half keys fall back to stock QMK mouse handling
+  - Two Vial builds: `vial` (analog mouse) and `vial_default` (stock QMK mouse keys)
 - Cheap, simple, and working
 - 4 multiplexor on each side, scanning 6-7 keys per mux
 
