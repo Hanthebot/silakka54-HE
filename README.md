@@ -9,6 +9,16 @@ Wooting compatible, reversible, qmk/vial support, and sharing PCB dimension / ho
 
 Firmware / schematics based on [TrueStrike42](https://github.com/byungyoonc/TrueStrike42)
 
+> This is a rev 2 branch, work in progress
+> 
+> Key changes will include:
+> - 5V power sharing
+> - easier flashing: RP2040 Zero being soldered on front for both sides while keeping PCB reversible
+>   - like [Thock42](https://github.com/michelevalotti/thock42/tree/main)'s
+> - Aliexpress-compatible screw hole (screw positions to be extracted from 3D case files)
+> 
+> Pinouts will change, so the firmware would not be fully compatible
+
 ## Preparation
 
 ### Board
