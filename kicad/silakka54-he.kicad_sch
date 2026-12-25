@@ -1471,7 +1471,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "cantor-he-symbol:SLSS49E"
+		(symbol "cantor-he-symbol:SS49E"
 			(pin_names
 				(offset 0)
 			)
@@ -1490,7 +1490,7 @@
 					)
 				)
 			)
-			(property "Value" "SLSS49E"
+			(property "Value" "SS49E"
 				(at 0 -1.016 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1513,7 +1513,7 @@
 					(justify left)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+			(property "Datasheet" ""
 				(at -2.54 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1524,7 +1524,7 @@
 					)
 				)
 			)
-			(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+			(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1546,7 +1546,7 @@
 					)
 				)
 			)
-			(symbol "SLSS49E_0_1"
+			(symbol "SS49E_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -1559,7 +1559,7 @@
 					)
 				)
 			)
-			(symbol "SLSS49E_1_1"
+			(symbol "SS49E_1_1"
 				(pin power_in line
 					(at -11.43 -2.54 0)
 					(length 3.81)
@@ -7767,7 +7767,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 38.1 105.41 0)
 		(unit 1)
 		(body_style 1)
@@ -7787,7 +7787,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 38.1 106.426 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7810,7 +7810,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 35.56 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -7821,7 +7821,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 38.1 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -7851,7 +7851,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 129.54 0)
 		(unit 1)
 		(body_style 1)
@@ -7871,7 +7871,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 130.556 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7894,7 +7894,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7905,7 +7905,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -8017,7 +8017,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 173.99 0)
 		(unit 1)
 		(body_style 1)
@@ -8037,7 +8037,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 175.006 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8060,7 +8060,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8071,7 +8071,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8101,7 +8101,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 106.68 0)
 		(unit 1)
 		(body_style 1)
@@ -8121,7 +8121,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 107.696 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8144,7 +8144,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -8155,7 +8155,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -8264,7 +8264,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 38.1 82.55 0)
 		(unit 1)
 		(body_style 1)
@@ -8284,7 +8284,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 38.1 83.566 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8307,7 +8307,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 35.56 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8318,7 +8318,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 38.1 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8825,7 +8825,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -8845,7 +8845,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 39.116 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8868,7 +8868,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -8879,7 +8879,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -9678,7 +9678,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 153.67 0)
 		(unit 1)
 		(body_style 1)
@@ -9698,7 +9698,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 154.686 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9721,7 +9721,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -9732,7 +9732,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -9922,7 +9922,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 83.82 0)
 		(unit 1)
 		(body_style 1)
@@ -9942,7 +9942,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9965,7 +9965,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9976,7 +9976,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10006,7 +10006,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 38.1 36.83 0)
 		(unit 1)
 		(body_style 1)
@@ -10026,7 +10026,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 38.1 37.846 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10049,7 +10049,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 35.56 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -10060,7 +10060,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 38.1 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -10090,7 +10090,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 38.1 151.13 0)
 		(unit 1)
 		(body_style 1)
@@ -10110,7 +10110,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 38.1 152.146 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10133,7 +10133,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 35.56 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -10144,7 +10144,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 38.1 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -10174,7 +10174,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -10194,7 +10194,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 61.976 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10217,7 +10217,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -10228,7 +10228,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -10258,7 +10258,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 38.1 0)
 		(unit 1)
 		(body_style 1)
@@ -10278,7 +10278,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 39.116 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10301,7 +10301,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -10312,7 +10312,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -10583,7 +10583,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 60.96 0)
 		(unit 1)
 		(body_style 1)
@@ -10603,7 +10603,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 61.976 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10626,7 +10626,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -10637,7 +10637,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -11173,7 +11173,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 173.99 0)
 		(unit 1)
 		(body_style 1)
@@ -11193,7 +11193,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 175.006 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11216,7 +11216,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -11227,7 +11227,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -11257,7 +11257,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 106.68 0)
 		(unit 1)
 		(body_style 1)
@@ -11277,7 +11277,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 107.696 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11300,7 +11300,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -11311,7 +11311,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -11341,7 +11341,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 62.23 0)
 		(unit 1)
 		(body_style 1)
@@ -11361,7 +11361,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 63.246 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11384,7 +11384,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11395,7 +11395,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11425,7 +11425,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 85.09 0)
 		(unit 1)
 		(body_style 1)
@@ -11445,7 +11445,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 86.106 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11468,7 +11468,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -11479,7 +11479,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -12396,7 +12396,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 38.1 59.69 0)
 		(unit 1)
 		(body_style 1)
@@ -12416,7 +12416,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 38.1 60.706 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12439,7 +12439,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 35.56 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -12450,7 +12450,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 38.1 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -12562,7 +12562,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 130.81 0)
 		(unit 1)
 		(body_style 1)
@@ -12582,7 +12582,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 131.826 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12605,7 +12605,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12616,7 +12616,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -12724,7 +12724,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 152.4 0)
 		(unit 1)
 		(body_style 1)
@@ -12744,7 +12744,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 153.416 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12767,7 +12767,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -12778,7 +12778,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -12808,7 +12808,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 83.82 0)
 		(unit 1)
 		(body_style 1)
@@ -12828,7 +12828,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 84.836 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12851,7 +12851,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -12862,7 +12862,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -12892,7 +12892,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 129.54 152.4 0)
 		(unit 1)
 		(body_style 1)
@@ -12912,7 +12912,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 129.54 153.416 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12935,7 +12935,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 127 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -12946,7 +12946,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 129.54 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -13053,7 +13053,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 38.1 128.27 0)
 		(unit 1)
 		(body_style 1)
@@ -13073,7 +13073,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 38.1 129.286 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13096,7 +13096,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 35.56 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -13107,7 +13107,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 38.1 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -13137,7 +13137,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 39.37 0)
 		(unit 1)
 		(body_style 1)
@@ -13157,7 +13157,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 40.386 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13180,7 +13180,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -13191,7 +13191,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14164,7 +14164,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 82.55 129.54 0)
 		(unit 1)
 		(body_style 1)
@@ -14184,7 +14184,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 82.55 130.556 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14207,7 +14207,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 80.01 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -14218,7 +14218,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 82.55 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -14699,7 +14699,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 175.26 0)
 		(unit 1)
 		(body_style 1)
@@ -14719,7 +14719,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 176.276 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14742,7 +14742,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -14753,7 +14753,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -14865,7 +14865,7 @@
 		)
 	)
 	(symbol
-		(lib_id "cantor-he-symbol:SLSS49E")
+		(lib_id "cantor-he-symbol:SS49E")
 		(at 179.07 107.95 0)
 		(unit 1)
 		(body_style 1)
@@ -14885,7 +14885,7 @@
 				)
 			)
 		)
-		(property "Value" "SLSS49E"
+		(property "Value" "SS49E"
 			(at 179.07 108.966 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14908,7 +14908,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+		(property "Datasheet" ""
 			(at 176.53 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -14919,7 +14919,7 @@
 				)
 			)
 		)
-		(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+		(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 			(at 179.07 107.95 0)
 			(hide yes)
 			(show_name no)

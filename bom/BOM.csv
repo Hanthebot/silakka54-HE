@@ -1,0 +1,6 @@
+Item,Qty_per_half,Qty_per_pair,References,Value,Package,Description,Notes
+1,27,54,S1-S27,SS49E,SOT-23-3,Linear Hall-effect sensor,"Typical 49E SOT-23-3 pinout: 1=VCC, 2=OUT, 3=GND. Matches the PCB footprint and net order."
+2,31,62,C1-C31,1uF,0805 (2012 metric),Ceramic capacitor,0.1-1 uF acceptable per README. Hand-solder pads.
+3,4,8,U1-U4,74HC4051,"SOIC-16, 3.9 x 9.9 mm, 1.27 mm",8-channel analog multiplexer/demultiplexer,74HC4051D / CD74HC4051M / SN74HC4051DR. Reversible footprint.
+4,1,2,MCU1,RP2040 Zero,RP2040 Zero module,RP2040 microcontroller module,"Waveshare RP2040-Zero or compatible. THT module, 2.54 mm headers. Excluded from KiCad pos files; coordinate added manually."
+5,1,2,J1 (left) / J2 (right),PJ-320A,TRRS-PJ-320A,3.5 mm 4-pole TRRS jack,Fit one jack per board. Use the J1 footprint on the left half and J2 on the right half.

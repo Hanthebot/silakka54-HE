@@ -27,7 +27,7 @@
 			)
 		)
 	)
-	(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2110081930_Slkor-SLKORMICRO-Elec--SLSS49E-3_C2904393.pdf"
+	(property "Datasheet" ""
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "B.Fab")
@@ -41,7 +41,7 @@
 			(justify mirror)
 		)
 	)
-	(property "Description" "Linear Hall Effect Sensor, SOT23 3pin"
+	(property "Description" "Linear Hall Effect Sensor, SOT-23-3, 1=VCC, 2=OUT, 3=GND"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "B.Fab")

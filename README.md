@@ -15,12 +15,14 @@ Firmware / schematics based on [TrueStrike42](https://github.com/byungyoonc/True
 | Component            | Qty |
 | -------------------- | --- |
 | PCB                  | 2   |
-| SOT-23 SS49E         | 54  |
+| SOT-23 SS49E (central pin=GND) | 54  |
 | SOIC-16 74HC4051(D)  | 8   |
 | 0805 0.1uf capacitor | 62  |
 | PJ320A TRRS socket   | 2   |
 | RP2040 Zero          | 2   |
 - For capacitor, 0.1~1uf should be fine
+- Hall sensor: use a typical 49E or compatibles in SOT-23-3 (pin 1=VCC, 2=OUT, 3=GND), e.g. SS49E. This matches the PCB pad order.
+  - SLSS49E's datasheet references the central pin as pin 2, unlike others. However, they both reference the same thing and share the physical pinout. Should be fine.
 - And obviously, USB-C cable of your choice (with machine) and TRS/TRRS cable of your choice
 
 ### Case
@@ -36,7 +38,7 @@ Firmware / schematics based on [TrueStrike42](https://github.com/byungyoonc/True
 - While those without side pins should be fine, I'd use one with side pins so that they fix better
 - Firmware fix may be required to use the opposite polarity
 
-## [Build guide](GUIDE.md)
+## Build guide
 WIP. You may check images folder / [Boardloaf-HE's build guide](https://github.com/Hanthebot/Boardloaf-HE/blob/main/GUIDE.md). 
 
 \+ jump back for side detection, firmware is shared between halves
@@ -65,6 +67,7 @@ Almost the only difference is that you can solder SOIC-16 multiplexor on either 
   - again, your Silakka might have incompatible holes with the official version
 - Random
   - PCB schematics are almost directly from TrueStrike42
+  - BOM needs check
 
 ![PCB](images/pcb-preview.png)
 
